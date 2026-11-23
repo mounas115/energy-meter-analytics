@@ -1,0 +1,284 @@
+
+/* ===== Theme Colors ===== */
+
+:root {
+    --orange: #C87536;
+    --brown: #8B5E3C;
+    --dark-brown: #493527;
+    --off-white: #F5F0E6;
+    --soft-amber: #DFA06B;
+    --white: #FFFFFF;
+}
+
+/* ===== Reset ===== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ===== Page ===== */
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--off-white);
+    color: var(--dark-brown);
+}
+
+/* ===== Dashboard Layout ===== */
+
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ===== Sidebar ===== */
+
+.sidebar {
+    width: 240px;
+    background: var(--dark-brown);
+    color: var(--off-white);
+    padding: 30px 20px;
+}
+
+.sidebar h2 {
+    font-size: 21px;
+    margin-bottom: 40px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sidebar nav a {
+    text-decoration: none;
+    color: #E8D8C5;
+    padding: 13px 15px;
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    background: var(--orange);
+    color: white;
+}
+
+/* ===== Main Content ===== */
+
+.main-content {
+    flex: 1;
+    padding: 40px;
+    min-width: 0;
+}
+
+/* ===== Header ===== */
+
+.header {
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.header p {
+    color: var(--brown);
+}
+
+/* ===== Summary Cards ===== */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-bottom: 35px;
+}
+
+.card {
+    background: var(--white);
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(73, 53, 39, 0.07);
+    border-top: 5px solid var(--orange);
+}
+
+.card h3 {
+    font-size: 15px;
+    color: var(--brown);
+    margin-bottom: 16px;
+}
+
+.number {
+    font-size: 35px;
+    font-weight: bold;
+}
+
+.valid-card {
+    border-top-color: #6F9270;
+}
+
+.invalid-card {
+    border-top-color: #B85C48;
+}
+
+/* ===== Validation Section ===== */
+
+.validation-section {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(73, 53, 39, 0.07);
+}
+
+.validation-section h2 {
+    margin-bottom: 10px;
+}
+
+.validation-section > p {
+    color: var(--brown);
+    margin-bottom: 25px;
+}
+
+/* ===== Form ===== */
+
+#meterForm {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 20px;
+    align-items: end;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.form-group input {
+    padding: 13px;
+    border: 1px solid #D8C9B6;
+    border-radius: 8px;
+    outline: none;
+    font-size: 15px;
+}
+
+.form-group input:focus {
+    border-color: var(--orange);
+    box-shadow: 0 0 0 3px rgba(200, 117, 54, 0.12);
+}
+
+/* ===== Button ===== */
+
+button {
+    padding: 13px 20px;
+    background: var(--orange);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: var(--brown);
+}
+
+/* ===== Result Message ===== */
+
+#result {
+    margin-top: 25px;
+    padding: 15px;
+    border-radius: 8px;
+    display: none;
+}
+
+/* ===== Responsive Layout ===== */
+
+@media (max-width: 900px) {
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    #meterForm {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        width: 190px;
+    }
+
+    .main-content {
+        padding: 25px;
+    }
+}
+
+@media (max-width: 600px) {
+    .dashboard {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+}
+
+
+/* ===== Reading History ===== */
+
+.history-section {
+    margin-top: 30px;
+    background: var(--white);
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(73, 53, 39, 0.07);
+}
+
+.history-section h2 {
+    margin-bottom: 20px;
+    color: var(--dark-brown);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background: var(--dark-brown);
+    color: var(--off-white);
+    padding: 14px;
+    text-align: left;
+    font-size: 14px;
+}
+
+td {
+    padding: 13px;
+    border-bottom: 1px solid #E8DED1;
+    font-size: 14px;
+}
+
+tbody tr:hover {
+    background: #FAF5ED;
+}
+
+.status-valid {
+    color: #47764D;
+    font-weight: bold;
+}
+
+.status-invalid {
+    color: #B64C3A;
+    font-weight: bold;
+}
