@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Energy Meter Analytics</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h2>⚡ Energy Analytics</h2>
+
+            <nav>
+                <a href="#" class="active">Dashboard</a>
+                <a href="#">Meter Validation</a>
+                <a href="#">Analytics</a>
+                <a href="#">History</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="header">
+                <div>
+                    <h1>Energy Meter Dashboard</h1>
+                    <p>Monitor and validate electricity consumption readings.</p>
+                </div>
+            </header>
+
+            <!-- Summary Cards -->
+            <section class="cards">
+
+                <div class="card total-card">
+                    <h3>Total Readings</h3>
+                    <p class="number" id="totalCount">0</p>
+                </div>
+
+                <div class="card valid-card">
+                    <h3>Valid Readings</h3>
+                    <p class="number" id="validCount">0</p>
+                </div>
+
+                <div class="card invalid-card">
+                    <h3>Rejected Readings</h3>
+                    <p class="number" id="invalidCount">0</p>
+                </div>
+
+            </section>
+
+            <!-- Validation Form -->
+            <section class="validation-section">
+
+                <h2>Validate Meter Reading</h2>
+                <p>Enter the meter details below to validate the reading.</p>
+
+                <form id="meterForm">
+
+                    <div class="form-group">
+                        <label for="meterId">Meter ID</label>
+                        <input type="text" id="meterId" placeholder="Enter meter ID">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="kwh">Energy Reading (KWH)</label>
+                        <input type="number" id="kwh" placeholder="Enter KWH value">
+                    </div>
+
+                    <button type="submit">Validate Reading</button>
+
+                </form>
+
+                <div id="result"></div>
+                
+<div class="history-section">
+
+    <h2>Reading History</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Meter ID</th>
+                <th>KWH</th>
+                <th>Status</th>
+                <th>Reason</th>
+                <th>Time</th>
+            </tr>
+        </thead>
+
+        <tbody id="historyTable">
+        </tbody>
+    </table>
+
+</div>
+
+            </section>
+
+        </main>
+
+    </div>
+<script src="script.js"></script>
+</body>
+</html>
